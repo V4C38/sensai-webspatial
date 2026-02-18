@@ -1,0 +1,16 @@
+{
+  "name": "Sensai WebSpatial",
+  "short_name": "Sensai",
+  "description": "Sensai WebSpatial app for visionOS",
+  "start_url": "/",
+  "scope": "/",
+  "display": "minimal-ui",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

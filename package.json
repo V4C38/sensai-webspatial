@@ -1,0 +1,41 @@
+{
+  "name": "sensai-webspatial",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:avp": "XR_ENV=avp vite",
+    "build": "tsc -b && vite build",
+    "build:avp": "XR_ENV=avp vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "preview:lan": "vite preview --host",
+    "run:avp": "webspatial-builder run --base=$XR_DEV_SERVER"
+  },
+  "dependencies": {
+    "@sparkjsdev/spark": "^0.1.10",
+    "@webspatial/core-sdk": "^1.1.0",
+    "@webspatial/react-sdk": "^1.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.183.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.182.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "@webspatial/builder": "^1.1.0",
+    "@webspatial/vite-plugin": "^0.2.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "^7.3.1"
+  }
+}
