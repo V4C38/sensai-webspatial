@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { SplatMesh } from '@sparkjsdev/spark'
 import { GaussianSplatAnimator } from '../lib/gaussianSplatAnimator'
 
@@ -32,7 +33,16 @@ export function SplatPanel() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     host.appendChild(renderer.domElement)
 
+    const controls = new OrbitControls(camera, renderer.domElement)
+    controls.enableDamping = true
+    controls.dampingFactor = 0.1
+    controls.enableZoom = true
+    controls.enablePan = false
+    controls.target.set(0, 0, -2)
+    controls.update()
+
     function render() {
+      controls.update()
       if (animatorRef.current?.isAnimating) {
         animatorRef.current.tick()
       }
@@ -53,6 +63,7 @@ export function SplatPanel() {
     resizeObserver.observe(host)
 
     return () => {
+      controls.dispose()
       resizeObserver.disconnect()
       cancelAnimationFrame(rafId)
       animatorRef.current?.dispose()
