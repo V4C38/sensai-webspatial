@@ -192,6 +192,15 @@ button:focus-visible {
   height: 100%;
 }
 
+html.is-spatial {
+  background-color: transparent;
+  --xr-background-material: transparent;
+}
+
+html.is-spatial body {
+  background: transparent;
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;

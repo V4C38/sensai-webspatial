@@ -4,7 +4,7 @@ import { SplatMesh } from '@sparkjsdev/spark'
 import { GaussianSplatAnimator } from '../lib/gaussianSplatAnimator'
 
 /** Change this to use a different splat file. Use a path under /splats/ for files in public/splats (e.g. sensai.spz). */
-const SPLAT_URL = '/splats/sensai.spz'
+const SPLAT_URL = `${import.meta.env.BASE_URL}splats/sensai.spz`
 
 export function SplatPanel() {
   const mountRef = useRef<HTMLDivElement>(null)
